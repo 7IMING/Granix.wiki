@@ -1,6 +1,6 @@
 # GRANIX - Granulatore Ambisonico
 
-GRANIX è un granulatore audio avanzato con spazializzazione ambisonicca, sviluppato in Csound con interfaccia Cabbage. Permette la manipolazione granulare di file audio con controllo spaziale tridimensionale in formato AmbiX.
+GRANIX è un granulatore audio avanzato con spazializzazione ambisonica, sviluppato in Csound con interfaccia Cabbage. Permette la manipolazione granulare di file audio con controllo spaziale tridimensionale in formato AmbiX.
 
 ## Indice
 
@@ -68,7 +68,7 @@ Il sistema FOA utilizza 4 canali chiamati **componenti armoniche sferiche**:
 
 | Canale | Nome | Componente | Funzione |
 |--------|------|------------|----------|
-| 0 | **W** | Omnidirezionale | Presenza globale (come un microfono omnidirezionale) |
+| 0 | **W*sqrt(2)** | Omnidirezionale | Presenza globale (come un microfono omnidirezionale) |
 | 1 | **Y** | Figura-otto sinistra-destra | Posizionamento sinistra-destra |
 | 2 | **Z** | Figura-otto alto-basso | Posizionamento sopra-sotto |
 | 3 | **X** | Figura-otto avanti-dietro | Posizionamento fronte-dietro |
@@ -88,7 +88,7 @@ Il sistema FOA utilizza 4 canali chiamati **componenti armoniche sferiche**:
 Il processo di **encoding** converte un segnale mono + coordinate sferiche nei 4 canali AmbiX:
 
 ```
-W = Signal                                    (omnidirezionale)
+W*sqrt(2) = Signal                                    (omnidirezionale)
 Y = Signal × sin(azimuth) × cos(elevation)    (sinistra-destra)
 Z = Signal × sin(elevation)                   (alto-basso)  
 X = Signal × cos(azimuth) × cos(elevation)    (avanti-dietro)
@@ -100,9 +100,7 @@ X = Signal × cos(azimuth) × cos(elevation)    (avanti-dietro)
 
 ### Abstract Concettuale
 
-Il Granulatore AmbiX rappresenta un paradigma innovativo che trascende il concetto tradizionale di granulazione come semplice effetto audio. Come suggerito dalla filosofia di Maurice Merleau-Ponty sulla percezione spaziale, lo spazio diventa qui un elemento costitutivo dell'esperienza sonora, non un mero contenitore.
-
-La dinamicità del buffer e la gestione ragionata dell'output spaziale trasformano il granulatore in uno strumento compositivo vero e proprio, dove elementi come densità, elevazione e distribuzione eventi diventano parametri espressivi fondamentali per la formalizzazione di uno spazio musicale.
+GRANIX è un plug-in VST3(Virtual Studio Technology) programmato in linguaggio Csound e sviluppato all'interno del framework Cabbage. L'idea creativa che lo distingue, rendendolo unico rispetto ad altri granulatori risiede nella gestione ragionata e controllata dell'output spaziale dei grani, attraverso il formato ambisonics  di primo ordine standard AmbiX. Questo strumento trascende il concetto tradizionale di granulazione come semplice effetto audio, trasformandosi in un vero e proprio ambiente compositivo dove lo spazio diventa elemento costitutivo dell'esperienza sonora.
 
 ### Funzionalità Principali
 
@@ -134,7 +132,7 @@ L'interfaccia grafica presenta un design moderno e funzionale con:
 
 ### Layout Principale
 
-L'interfaccia è organizzata in sezioni logiche seguendo principi di ergonomia cognitiva:
+L'interfaccia è organizzata in sezioni logiche:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -332,7 +330,7 @@ L'elevazione combina:
 Gli Ambisonics di primo ordine presentano una limitazione intrinseca nota come "effetto ciambella" o risoluzione direzionale limitata. Questo fenomeno, descritto da ricercatori come Benjamin Bernschütz e Frank Zotter, deriva dalla natura matematica della codifica FOA.
 
 **Cause tecniche:**
-- Utilizzo di soli 4 canali W, Y, Z, X (ordine 1)
+- Utilizzo di soli 4 canali W*sqrt(2), Y, Z, X (ordine 1)
 - Copertura a bassa risoluzione del campo sonoro sferico
 - Impossibilità di focalizzare energia equamente in tutte le direzioni
 - Formazione di zone di cancellazione parziale lungo archi curvi obliqui
@@ -401,7 +399,7 @@ opcode AmbixFra, aaaa, akk
     kAziRad = (kazi / 180) * iPi
 
     ; Encoding AmbiX secondo standard
-    a0 = aSig                                ; W (omnidirezionale)
+    a0 = aSig                                ; W*sqrt(2) (omnidirezionale)
     a1 = aSig * sin(kAziRad) * cos(kElevRad) ; Y (sinistra-destra)  
     a2 = aSig * sin(kElevRad)                ; Z (alto-basso)
     a3 = aSig * cos(kAziRad) * cos(kElevRad) ; X (avanti-dietro)
